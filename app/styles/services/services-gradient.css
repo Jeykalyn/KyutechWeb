@@ -1,0 +1,300 @@
+/* =========================================================
+   Services — gradient pop overlay
+   ---------------------------------------------------------
+   Additive only. Does NOT remove or override existing
+   services CSS in globals.css; it adds gradient identity
+   on top of the existing glass-morphism panels.
+   ========================================================= */
+
+/* ---- Panel title: pink → cyan gradient text ------------- */
+/* Each panel inherits the brand gradient by default. Specific
+   panel classes can override the gradient direction/colors
+   to give every tier a distinct chromatic identity. */
+.services-panel-title {
+  background: linear-gradient(100deg,
+      var(--logo-pink) 0%,
+      #c879b3 28%,
+      #a799db 55%,
+      #8cc8d2 80%,
+      var(--logo-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: saturate(1.05);
+  /* Pulse the gradient on hover for delight (very subtle) */
+  background-size: 180% 100%;
+  background-position: 0% 50%;
+  transition: background-position 600ms var(--ease-smooth), filter 300ms ease;
+}
+
+.services-panel:hover .services-panel-title,
+.services-panel:focus-visible .services-panel-title {
+  background-position: 100% 50%;
+  filter: saturate(1.15);
+}
+
+/* Per-tier gradient identity — overrides the default to give
+   each panel its own color story while staying on-brand. */
+.services-panel--consultation .services-panel-title {
+  background: linear-gradient(100deg, #b34786 0%, #c879b3 50%, #a799db 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.services-panel--web-design .services-panel-title {
+  /* background: linear-gradient(100deg, #a799db 0%, #b389c6 50%, #cb9ac5 100%); */
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.services-panel--web-development .services-panel-title {
+  background: linear-gradient(100deg, #7ba6f0 0%, #8cc8d2 50%, #7ec6cd 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.services-panel--website-features .services-panel-title {
+  background: linear-gradient(100deg, #5ed1da 0%, #7ec6cd 50%, #6dd6b5 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.services-panel--addons .services-panel-title {
+  background: linear-gradient(100deg, #cb9ac5 0%, #b34786 50%, #c879b3 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Panel number: pop the number with gradient + size --- */
+/* The current `.services-panel-number` is a tiny gray "01".
+   Boost it to a larger gradient mark that asserts itself. */
+.services-panel-number {
+  /* Enlarge from 0.92rem to a presence-asserting size */
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  letter-spacing: -0.05em;
+  /* Gradient text */
+  background: linear-gradient(135deg, var(--logo-pink), #a799db, var(--logo-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.55;
+  transition: opacity 300ms ease, transform 400ms var(--ease-smooth);
+}
+
+.services-panel:hover .services-panel-number,
+.services-panel:focus-visible .services-panel-number {
+  opacity: 0.95;
+  transform: scale(1.06);
+}
+
+
+
+/* ---- Engagement section eyebrow: gradient ---------------- */
+.engagement-eyebrow {
+  background: linear-gradient(100deg, var(--logo-pink) 0%, #b389c6 50%, var(--logo-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Engagement card icon: gradient instead of flat cyan -- */
+.engagement-card-icon {
+  background: linear-gradient(135deg, var(--logo-pink), var(--logo-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================
+   Services — hero block (matches pricing & portfolio hero)
+   ========================================================= */
+
+.services-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  padding: 0 clamp(24px, 6vw, 120px);
+}
+
+.services-hero-orb {
+  opacity: 0.95;
+}
+
+.services-hero-orb--tl {
+  top: -15%;
+  left: -8%;
+  width: min(50vw, 580px);
+  height: min(50vw, 580px);
+  background: radial-gradient(circle, rgba(201, 206, 251, 0.78) 0%, rgba(201, 206, 251, 0.2) 40%, transparent 72%);
+}
+
+.services-hero-orb--tr {
+  top: -12%;
+  right: -8%;
+  width: min(42vw, 500px);
+  height: min(42vw, 500px);
+  background: radial-gradient(circle, rgba(231, 190, 221, 0.72) 0%, rgba(231, 190, 221, 0.2) 38%, transparent 72%);
+}
+
+.services-hero-orb--br {
+  bottom: -14%;
+  right: -6%;
+  width: min(38vw, 460px);
+  height: min(38vw, 460px);
+  background: radial-gradient(circle, rgba(198, 225, 240, 0.68) 0%, rgba(198, 225, 240, 0.2) 38%, transparent 72%);
+}
+
+.services-hero-orb--bl {
+  bottom: -12%;
+  left: -6%;
+  width: min(44vw, 520px);
+  height: min(44vw, 520px);
+  background: radial-gradient(circle, rgba(187, 228, 229, 0.72) 0%, rgba(187, 228, 229, 0.2) 38%, transparent 72%);
+}
+
+.services-hero-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  overflow: visible;
+  margin-left: 0%;
+}
+
+.services-hero-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(150, 130, 200, 0.65);
+  margin-bottom: 28px;
+  display: block;
+}
+
+.services-hero-copy {
+  flex: 1;
+  max-width: 680px;
+  overflow: visible;
+}
+
+.services-hero-copy {
+  flex: 1;
+  max-width: 680px;
+}
+
+.services-hero-title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(5rem, 12vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+  text-transform: lowercase;
+  overflow: visible;
+}
+
+.services-hero-grad {
+  background: linear-gradient(100deg, #c879b3 0%, #c879b3 22%, #a799db 48%, #8cc8d2 76%, #6ec6c8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: saturate(1.05);
+  display: block;
+  overflow: visible;
+}
+
+.services-hero-lead {
+  max-width: 520px;
+  margin-top: 22px;
+  color: rgba(108, 116, 130, 0.9);
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.services-hero-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 28px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 20px 48px rgba(140, 155, 200, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  max-width: 280px;
+}
+
+.services-hero-card-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--logo-pink), var(--logo-cyan));
+  box-shadow: 0 0 20px rgba(178, 130, 200, 0.5);
+  display: block;
+}
+
+.services-hero-title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(5rem, 12vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+  text-transform: lowercase;
+  overflow: visible;
+}
+
+.services-hero-card-sub {
+  margin: 0;
+  color: rgba(118, 126, 140, 0.82);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .services-hero {
+    min-height: auto;
+    padding: 120px 24px 60px;
+  }
+
+  .services-hero-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .services-hero-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .services-hero-title {
+    font-size: clamp(4rem, 18vw, 6rem);
+  }
+}

@@ -1,0 +1,676 @@
+/* =========================================================
+   Portfolio — full styles (gradient + bento redesign)
+   ========================================================= */
+
+/* ---- Page background ------------------------------------ */
+.portfolio-page {
+  background:
+    radial-gradient(ellipse 85% 65% at -5% -5%, rgba(214, 203, 244, 0.95) 0%, transparent 45%),
+    radial-gradient(ellipse 75% 55% at 105% -5%, rgba(196, 229, 231, 0.98) 0%, transparent 45%),
+    radial-gradient(ellipse 65% 55% at 105% 105%, rgba(232, 206, 230, 0.9) 0%, transparent 45%),
+    radial-gradient(ellipse 70% 50% at -5% 105%, rgba(150, 220, 222, 0.88) 0%, transparent 45%),
+    radial-gradient(ellipse 40% 40% at 52% 52%, rgba(184, 168, 250, 0.3) 0%, transparent 65%),
+    #eaf0f6;
+}
+
+/* Override old grid sections so they don't interfere */
+.portfolio-grid-section {
+  background: transparent !important;
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+/* ---- Portfolio word: brand gradient --------------------- */
+.portfolio-word,
+.port-word {
+  background: linear-gradient(100deg,
+      var(--logo-pink) 0%,
+      #c879b3 22%,
+      #a799db 48%,
+      #8cc8d2 76%,
+      var(--logo-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: saturate(1.05);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  animation: portfolio-gradient-drift 14s var(--ease-smooth) infinite alternate;
+}
+
+@keyframes portfolio-gradient-drift {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portfolio-word,
+  .port-word {
+    animation: none;
+  }
+}
+
+/* ---- Section gradient text ------------------------------ */
+.port-section-grad {
+  background: linear-gradient(100deg, var(--logo-pink) 0%, #b389c6 50%, var(--logo-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Original hero orbs --------------------------------- */
+.orb-portfolio-left {
+  background: radial-gradient(circle, rgba(214, 203, 244, 0.62) 0%, rgba(214, 203, 244, 0.2) 36%, transparent 72%);
+}
+
+.orb-portfolio-top {
+  background: radial-gradient(circle, rgba(196, 229, 231, 0.7) 0%, rgba(196, 229, 231, 0.22) 36%, transparent 72%);
+}
+
+.orb-portfolio-right {
+  background: radial-gradient(circle, rgba(232, 206, 230, 0.72) 0%, rgba(232, 206, 230, 0.22) 36%, transparent 72%);
+}
+
+/* ---- Old block title gradient (kept for fallback) ------- */
+.portfolio-block-title {
+  background: linear-gradient(100deg, var(--logo-pink) 0%, #b389c6 50%, var(--logo-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: #9fa3ab;
+  transition: -webkit-text-fill-color 320ms ease, filter 320ms ease;
+}
+
+.portfolio-block:hover .portfolio-block-title,
+.portfolio-block:focus-within .portfolio-block-title {
+  -webkit-text-fill-color: transparent;
+  filter: saturate(1.05);
+}
+
+/* ---- Old block surfaces (kept for fallback) ------------- */
+.portfolio-block-surface {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(184, 168, 250, 0.0) 0%, rgba(184, 168, 250, 0.08) 50%, rgba(150, 220, 222, 0.12) 100%), #dbe9ef;
+}
+
+.portfolio-block:hover .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(184, 168, 250, 0.06) 0%, rgba(184, 168, 250, 0.16) 50%, rgba(150, 220, 222, 0.22) 100%), #d0e2ea;
+}
+
+.portfolio-block--cms .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(184, 168, 250, 0.0) 0%, rgba(184, 168, 250, 0.1) 50%, rgba(184, 168, 250, 0.16) 100%), #dbe9ef;
+}
+
+.portfolio-block--cms:hover .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(184, 168, 250, 0.08) 0%, rgba(184, 168, 250, 0.2) 50%, rgba(184, 168, 250, 0.28) 100%), #d4dfe8;
+}
+
+.portfolio-block--booking .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(150, 220, 222, 0.0) 0%, rgba(150, 220, 222, 0.1) 50%, rgba(150, 220, 222, 0.18) 100%), #dbe9ef;
+}
+
+.portfolio-block--booking:hover .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(150, 220, 222, 0.08) 0%, rgba(150, 220, 222, 0.22) 50%, rgba(150, 220, 222, 0.32) 100%), #d0e6e8;
+}
+
+.portfolio-block--preview .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(232, 206, 230, 0.0) 0%, rgba(232, 206, 230, 0.1) 50%, rgba(232, 206, 230, 0.18) 100%), #dbe9ef;
+}
+
+.portfolio-block--preview:hover .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(232, 206, 230, 0.1) 0%, rgba(232, 206, 230, 0.24) 50%, rgba(232, 206, 230, 0.34) 100%), #e6d8e2;
+}
+
+.portfolio-block--chatbot .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(123, 166, 240, 0.0) 0%, rgba(123, 166, 240, 0.1) 50%, rgba(123, 166, 240, 0.18) 100%), #dbe9ef;
+}
+
+.portfolio-block--chatbot:hover .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(123, 166, 240, 0.08) 0%, rgba(123, 166, 240, 0.22) 50%, rgba(123, 166, 240, 0.32) 100%), #d2dfe8;
+}
+
+.portfolio-block--scheduler .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(109, 214, 181, 0.0) 0%, rgba(109, 214, 181, 0.1) 50%, rgba(109, 214, 181, 0.18) 100%), #dbe9ef;
+}
+
+.portfolio-block--scheduler:hover .portfolio-block-surface {
+  background: linear-gradient(135deg, rgba(109, 214, 181, 0.08) 0%, rgba(109, 214, 181, 0.22) 50%, rgba(109, 214, 181, 0.32) 100%), #d0e6db;
+}
+
+/* =========================================================
+   HERO — full viewport, matches pricing hero style
+   ========================================================= */
+
+.port-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(24px, 6vw, 120px);
+  overflow: visible;
+}
+
+.port-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.port-hero-left {
+  flex: 1;
+  max-width: 680px;
+}
+
+/* Orbs */
+.port-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.port-orb--tl {
+  width: 700px;
+  height: 700px;
+  top: -200px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(214, 203, 244, 0.82) 0%, transparent 70%);
+}
+
+.port-orb--tr {
+  width: 600px;
+  height: 600px;
+  top: -180px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(196, 229, 231, 0.88) 0%, transparent 70%);
+}
+
+.port-orb--br {
+  width: 500px;
+  height: 500px;
+  bottom: -180px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(232, 206, 230, 0.8) 0%, transparent 70%);
+}
+
+.port-orb--bl {
+  width: 550px;
+  height: 550px;
+  bottom: -160px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(150, 220, 222, 0.82) 0%, transparent 70%);
+}
+
+.port-orb--mid {
+  width: 400px;
+  height: 400px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(184, 168, 250, 0.22) 0%, transparent 70%);
+}
+
+.port-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(150, 130, 200, 0.65);
+  margin-bottom: 12px;
+}
+
+.port-word {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(4.5rem, 11vw, 9.5rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.86;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.port-hero-sub {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(100, 108, 128, 0.72);
+  line-height: 1.65;
+  max-width: 480px;
+}
+
+/* Right side info card — matches pricing's info card style */
+.port-hero-right {
+  flex-shrink: 0;
+}
+
+.port-hero-card {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  padding: 28px 32px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 48px rgba(140, 155, 200, 0.14);
+  max-width: 280px;
+  position: relative;
+  z-index: 2;
+}
+
+.port-hero-card-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--logo-pink), var(--logo-cyan));
+  margin-bottom: 12px;
+}
+
+.port-hero-card-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(140, 148, 168, 0.65);
+  margin-bottom: 4px;
+}
+
+.port-hero-card-count {
+  font-family: var(--font-display), sans-serif;
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  background: linear-gradient(115deg, var(--logo-pink), #a799db, var(--logo-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+.port-hero-card-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(108, 116, 132, 0.72);
+  line-height: 1.6;
+}
+
+/* =========================================================
+   GRID SECTION — below hero, matches pricing catalogue
+   ========================================================= */
+
+.port-grid-section {
+  position: relative;
+  padding: 100px 0 80px;
+}
+
+.port-section-shell {
+  width: min(1200px, calc(100vw - 72px));
+  margin: 0 auto;
+}
+
+.port-section-heading {
+  margin-bottom: 52px;
+}
+
+.port-section-heading p {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(150, 130, 200, 0.7);
+  margin-bottom: 10px;
+}
+
+.port-section-heading h2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.0;
+  color: rgba(60, 52, 88, 0.9);
+  margin-bottom: 12px;
+}
+
+.port-section-heading span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(108, 116, 132, 0.68);
+  line-height: 1.65;
+  max-width: 520px;
+  display: block;
+}
+
+/* ---- Bento grid ----------------------------------------- */
+.port-bento {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  grid-template-rows: 340px 340px auto;
+  gap: 14px;
+}
+
+/* ---- Card base — glassmorphism -------------------------- */
+.port-card {
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 20px 52px rgba(140, 155, 200, 0.13),
+    0 4px 14px rgba(140, 155, 200, 0.08);
+  overflow: hidden;
+  position: relative;
+  padding: 26px 28px 22px;
+  transition: transform 320ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.port-card:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 34px 76px rgba(140, 155, 200, 0.22),
+    0 8px 22px rgba(140, 155, 200, 0.12);
+}
+
+.port-card--booking {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background: linear-gradient(145deg, rgba(150, 220, 222, 0.3) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(150, 220, 222, 0.12) 100%);
+}
+
+.port-card--cms {
+  grid-column: 2;
+  grid-row: 1;
+  background: linear-gradient(145deg, rgba(184, 168, 250, 0.28) 0%, rgba(255, 255, 255, 0.44) 65%);
+}
+
+.port-card--chatbot {
+  grid-column: 2;
+  grid-row: 2;
+  background: linear-gradient(145deg, rgba(123, 166, 240, 0.26) 0%, rgba(255, 255, 255, 0.44) 65%);
+}
+
+.port-card--scheduler {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  background: linear-gradient(145deg, rgba(109, 214, 181, 0.24) 0%, rgba(255, 255, 255, 0.44) 65%);
+  min-height: 200px;
+}
+
+/* ---- Card blobs ----------------------------------------- */
+.port-card-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.port-card-blob--1 {
+  width: 280px;
+  height: 280px;
+  top: -80px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(150, 220, 222, 0.45), transparent 70%);
+}
+
+.port-card-blob--2 {
+  width: 180px;
+  height: 180px;
+  bottom: -40px;
+  left: -30px;
+  background: radial-gradient(circle, rgba(184, 168, 250, 0.3), transparent 70%);
+}
+
+.port-card-blob--cms {
+  width: 160px;
+  height: 160px;
+  top: -40px;
+  right: -30px;
+  background: radial-gradient(circle, rgba(184, 168, 250, 0.4), transparent 70%);
+}
+
+.port-card-blob--chatbot {
+  width: 150px;
+  height: 150px;
+  bottom: -30px;
+  right: -20px;
+  background: radial-gradient(circle, rgba(123, 166, 240, 0.38), transparent 70%);
+}
+
+.port-card-blob--scheduler {
+  width: 200px;
+  height: 200px;
+  top: -60px;
+  right: 140px;
+  background: radial-gradient(circle, rgba(109, 214, 181, 0.38), transparent 70%);
+}
+
+/* ---- Card text ------------------------------------------ */
+.port-card-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.port-card-tag--violet {
+  color: rgba(150, 130, 205, 0.82);
+}
+
+.port-card-tag--teal {
+  color: rgba(70, 165, 168, 0.88);
+}
+
+.port-card-tag--blue {
+  color: rgba(75, 125, 210, 0.88);
+}
+
+.port-card-tag--mint {
+  color: rgba(55, 165, 135, 0.88);
+}
+
+.port-card-num {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #9b95c9;
+  letter-spacing: 0.08em;
+  z-index: 1;
+}
+
+.port-card-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  color: rgba(55, 48, 85, 0.88);
+  margin: 0 0 6px;
+  position: relative;
+  z-index: 1;
+  transition: -webkit-text-fill-color 320ms ease, filter 320ms ease;
+}
+
+.port-card-title--sm {
+  font-size: 1.35rem;
+}
+
+.port-card:hover .port-card-title {
+  background: linear-gradient(100deg, var(--logo-pink) 0%, #b389c6 50%, var(--logo-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: saturate(1.05);
+}
+
+.port-card-desc {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(118, 126, 148, 0.68);
+  line-height: 1.6;
+  max-width: 340px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Preview zones -------------------------------------- */
+.port-card-preview {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  min-height: 100px;
+}
+
+.port-card-preview--booking {
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  overflow: visible;
+  margin-top: 18px;
+  border-radius: 16px;
+  min-height: 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.port-booking-img {
+  width: 85%;
+  max-width: none;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 24px 48px rgba(80, 110, 150, 0.22));
+  position: relative;
+  bottom: -20px;
+  transform: translateY(-10px);
+}
+
+.port-card-preview--chatbot {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  overflow: visible;
+  margin-top: 18px;
+  border-radius: 16px;
+  min-height: 120px;
+  position: relative;
+  z-index: 1;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.port-robot-img {
+  width: 62%;
+  max-width: none;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 24px 48px rgba(100, 130, 200, 0.22));
+  position: relative;
+  bottom: -20px;
+  transform: translateY(-10px);
+}
+
+.port-tablet-pair {
+  transform: scale(1.05);
+}
+
+/* ---- Scheduler row -------------------------------------- */
+.port-sched-left {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  max-width: 280px;
+}
+
+.port-sched-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Responsive ----------------------------------------- */
+@media (max-width: 980px) {
+  .port-hero {
+    min-height: auto;
+    padding: 120px 24px 60px;
+  }
+
+  .port-hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .port-hero-right {
+    width: 100%;
+  }
+
+  .port-hero-card {
+    max-width: 100%;
+  }
+
+  .port-bento {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .port-card--booking,
+  .port-card--cms,
+  .port-card--chatbot,
+  .port-card--scheduler {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .port-card--scheduler {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .port-sched-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .port-word {
+    font-size: clamp(4rem, 18vw, 6rem);
+  }
+}

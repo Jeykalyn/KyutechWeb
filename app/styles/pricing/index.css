@@ -1,0 +1,21 @@
+/* =========================================================
+   Pricing styles — entry point
+   ---------------------------------------------------------
+   This file aggregates every pricing-related stylesheet so
+   globals.css only needs a single import.
+
+   Order matters:
+     1. page          — page background and section shells
+     2. hero          — hero block
+     3. carousel      — generic + pricing-specific carousel rails
+     4. phase-card    — phase card visuals (used inside carousel)
+     5. bundles       — bundle cards + footer notice
+     6. responsive    — all media queries last so they override
+   ========================================================= */
+
+@import './pricing-page.css';
+@import './pricing-hero.css';
+@import './pricing-carousel.css';
+@import './pricing-phase-card.css';
+@import './pricing-bundles.css';
+@import './pricing-responsive.css';

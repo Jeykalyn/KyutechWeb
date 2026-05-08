@@ -1,0 +1,8 @@
+/* =========================================================
+   Portfolio — gradient pop layer (entry point)
+   ---------------------------------------------------------
+   Imported AFTER the existing portfolio CSS in globals.css
+   so these gradient rules layer on top of the base blocks.
+   ========================================================= */
+
+@import './portfolio-gradient.css';

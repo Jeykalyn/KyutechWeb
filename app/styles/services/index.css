@@ -1,0 +1,8 @@
+/* =========================================================
+   Services — gradient pop layer (entry point)
+   ---------------------------------------------------------
+   Imported AFTER the existing services CSS in globals.css
+   so these gradient rules layer on top of the base panels.
+   ========================================================= */
+
+@import './services-gradient.css';

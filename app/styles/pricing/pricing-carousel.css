@@ -1,0 +1,146 @@
+/* =========================================================
+   Auto-carousel — kept for fallback
+   ========================================================= */
+.auto-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  padding: 8px 0 24px;
+}
+
+.auto-carousel-track {
+  display: flex;
+  width: max-content;
+  animation: auto-carousel-scroll 70s linear infinite;
+  will-change: transform;
+}
+
+.auto-carousel-set {
+  display: flex;
+  gap: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+.auto-carousel:hover .auto-carousel-track,
+.auto-carousel:focus-within .auto-carousel-track {
+  animation-play-state: paused;
+}
+
+@keyframes auto-carousel-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-carousel-track {
+    animation: none;
+  }
+}
+
+.pricing-phases-fallback {
+  display: none;
+}
+
+.pricing-phases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+/* =========================================================
+   CONCAVE ARC CAROUSEL — smooth + draggable
+   ========================================================= */
+
+.arc-carousel {
+  width: 100%;
+  padding: 20px 0 80px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%);
+  mask-image: linear-gradient(90deg,
+      transparent 0%,
+      #000 12%,
+      #000 88%,
+      transparent 100%);
+}
+
+.arc-scene {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.arc-scene:active {
+  cursor: grabbing;
+}
+
+.arc-item {
+  position: absolute;
+  width: 280px;
+  height: 520px;
+  will-change: transform, opacity;
+  overflow: visible;
+  border-radius: 28px;
+  top: 40px;
+}
+
+.arc-item .pricing-phase-card {
+  width: 100%;
+  height: 100%;
+  min-height: unset;
+  border-radius: 28px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  pointer-events: auto;
+  /* Hide scrollbar visually but keep it functional */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.arc-item .pricing-phase-card::-webkit-scrollbar {
+  display: none;
+}
+
+/* Re-enable pointer events on the front cards via JS zIndex */
+.arc-scene .arc-item:last-child .pricing-phase-card,
+.arc-scene .arc-item:first-child .pricing-phase-card {
+  pointer-events: none;
+}
+
+/* ---- Mobile fallback ------------------------------------ */
+@media (max-width: 780px) {
+  .arc-carousel {
+    display: none;
+  }
+
+  .pricing-phases-fallback {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-carousel {
+    display: none;
+  }
+
+  .pricing-phases-fallback {
+    display: block;
+  }
+}
